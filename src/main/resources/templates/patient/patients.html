@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Patients</title>
+    <style>
+        body {
+            background: #0d47a1;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+        table {
+            width: 85%;
+            margin: 30px auto;
+            background: white;
+            color: black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #1976d2;
+            color: white;
+        }
+        a {
+            background: #1976d2;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🧑‍⚕️ Patients</h1>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <a href="/patients/new">➕ Add Patient</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Phone</th>
+        <th>Email</th>
+        <th>Gender</th>
+        <th>Hospital</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="patient : ${patients}">
+        <td th:text="${patient.id}"></td>
+        <td th:text="${patient.firstName}"></td>
+        <td th:text="${patient.lastName}"></td>
+        <td th:text="${patient.phoneNumber}"></td>
+        <td th:text="${patient.email}"></td>
+        <td th:text="${patient.gender}"></td>
+        <td th:text="${patient.hospital.name}"></td>
+        <td>
+            <a th:href="@{/patients/delete/{id}(id=${patient.id})}">
+                ❌ Delete
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

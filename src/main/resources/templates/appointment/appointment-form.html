@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Appointment</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body class="blue-page">
+
+<div class="card">
+    <h2>New Appointment</h2>
+
+    <form th:action="@{/appointments/save}" method="post"
+          th:object="${appointment}">
+
+        <label>Date</label>
+        <input type="date" th:field="*{date}" required>
+
+        <label>Hospital</label>
+        <select name="hospitalId" required>
+            <option th:each="h : ${hospitals}"
+                    th:value="${h.id}"
+                    th:text="${h.name}">
+            </option>
+        </select>
+
+        <label>Department</label>
+        <select name="departmentId" required>
+            <option th:each="d : ${departments}"
+                    th:value="${d.id}"
+                    th:text="${d.name}">
+            </option>
+        </select>
+
+        <label>Doctor</label>
+        <select name="doctorId" required>
+            <option th:each="d : ${doctors}"
+                    th:value="${d.id}"
+                    th:text="${d.firstName + ' ' + d.lastName}">
+            </option>
+        </select>
+
+        <label>Patient</label>
+        <select name="patientId" required>
+            <option th:each="p : ${patients}"
+                    th:value="${p.id}"
+                    th:text="${p.firstName + ' ' + p.lastName}">
+            </option>
+        </select>
+
+        <button class="btn save" type="submit">Save</button>
+    </form>
+</div>
+
+</body>
+</html>

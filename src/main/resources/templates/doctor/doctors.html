@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Doctors</title>
+    <style>
+        body {
+            background: #0d47a1;
+            color: white;
+            font-family: Arial, sans-serif;
+        }
+        table {
+            width: 85%;
+            margin: 30px auto;
+            background: white;
+            color: black;
+            border-collapse: collapse;
+        }
+        th, td {
+            padding: 10px;
+            border: 1px solid #ddd;
+            text-align: center;
+        }
+        th {
+            background: #1976d2;
+            color: white;
+        }
+        a {
+            background: #1976d2;
+            color: white;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        h1 {
+            text-align: center;
+        }
+    </style>
+</head>
+<body>
+
+<h1>👨‍⚕️ Doctors</h1>
+
+<div style="text-align:center; margin-bottom:20px;">
+    <a href="/doctors/new">➕ Add Doctor</a>
+</div>
+
+<table>
+    <tr>
+        <th>ID</th>
+        <th>First name</th>
+        <th>Last name</th>
+        <th>Email</th>
+        <th>Position</th>
+        <th>Action</th>
+    </tr>
+
+    <tr th:each="doctor : ${doctors}">
+        <td th:text="${doctor.id}"></td>
+        <td th:text="${doctor.firstName}"></td>
+        <td th:text="${doctor.lastName}"></td>
+        <td th:text="${doctor.email}"></td>
+        <td th:text="${doctor.position}"></td>
+        <td>
+            <a th:href="@{/doctors/delete/{id}(id=${doctor.id})}">
+                ❌ Delete
+            </a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

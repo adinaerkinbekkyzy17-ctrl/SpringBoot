@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hospitals</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+
+<body class="blue-page">
+
+
+<div class="card">
+    <h2>🏥 Hospitals</h2>
+
+    <a class="btn add" th:href="@{/hospitals/new}">+ Add Hospital</a>
+
+    <table>
+        <thead>
+        <tr>
+            <th>Name</th>
+            <th>Address</th>
+            <th>Doctors</th>
+            <th>Patients</th>
+            <th>Action</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        <tr th:each="h : ${hospitals}">
+            <td th:text="${h.name}"></td>
+            <td th:text="${h.address}"></td>
+            <td th:text="${doctorCounts[h.id]}"></td>
+            <td th:text="${patientCounts[h.id]}"></td>
+            <td>
+                <a class="btn edit"
+                   th:href="@{/hospitals/{id}/edit(id=${h.id})}">Edit</a>
+
+                <a class="btn delete"
+                   th:href="@{/hospitals/{id}/delete(id=${h.id})}"
+                   onclick="return confirm('Delete hospital?')">Delete</a>
+
+                <a th:href="@{'/hospitals/' + ${hospital.id}}" class="btn-open">
+                    Manage Dashboard
+                </a>
+
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+
+</body>
+</html>

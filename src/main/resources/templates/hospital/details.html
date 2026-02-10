@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Hospital Details</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1 th:text="${hospital.name}"></h1>
+    <p th:text="${hospital.address}"></p>
+
+    <div class="stats">
+        <div class="stat-card">Doctors: <b th:text="${doctorsCount}"></b></div>
+        <div class="stat-card">Patients: <b th:text="${patientsCount}"></b></div>
+        <div class="stat-card">Departments: <b th:text="${departmentsCount}"></b></div>
+        <div class="stat-card">Appointments: <b th:text="${appointmentsCount}"></b></div>
+    </div>
+
+    <div class="actions">
+        <a class="btn btn-add"
+           th:href="@{/departments/new/{id}(id=${hospital.id})}">
+            + Department
+        </a>
+
+        <a class="btn btn-add"
+           th:href="@{/doctors/new/{id}(id=${hospital.id})}">
+            + Doctor
+        </a>
+
+        <a class="btn btn-add"
+           th:href="@{/patients/new/{id}(id=${hospital.id})}">
+            + Patient
+        </a>
+
+        <a class="btn btn-add"
+           th:href="@{/appointments/new/{id}(id=${hospital.id})}">
+            + Appointment
+        </a>
+    </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Patient Form</title>
+</head>
+<body>
+
+<h2>Add Patient</h2>
+
+<form th:action="@{/patients/save}"
+      method="post"
+      th:object="${patient}">
+
+    <label>First name</label>
+    <input type="text" th:field="*{firstName}" required>
+
+    <label>Last name</label>
+    <input type="text" th:field="*{lastName}" required>
+
+    <label>Age</label>
+    <input type="number" th:field="*{age}" required>
+
+    <label>Gender</label>
+    <select th:field="*{gender}" required>
+        <option value="MALE">MALE</option>
+        <option value="FEMALE">FEMALE</option>
+    </select>
+
+    <label>Hospital</label>
+    <select name="hospitalId" required>
+        <option value="" disabled selected>Select hospital</option>
+        <option th:each="h : ${hospitals}"
+                th:value="${h.id}"
+                th:text="${h.name}">
+        </option>
+    </select>
+
+    <button type="submit">Save</button>
+</form>
+
+</body>
+</html>
